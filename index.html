@@ -4,219 +4,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber-Sec Society | CTF Platform</title>
+<meta name="theme-color" content="#090D18">
+<meta name="description" content="Cyber-Sec Society QR security awareness and device privacy demonstration.">
+<title>QR-Trace | Cyber-Sec Society</title>
 
 <style>
 :root {
-    --blue: #2448D8;
-    --navy: #000E70;
-    --bg: #090D18;
-    --surface: #10182B;
-    --white: #F4F6FC;
-    --muted: #A6B0C7;
-    --red: #941B12;
+    --blue:#2448D8;
+    --navy:#000E70;
+    --bg:#090D18;
+    --surface:#10182B;
+    --white:#F4F6FC;
+    --muted:#A6B0C7;
+    --red:#941B12;
+    --green:#36c98f;
+    --border:#26344e;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+    background:var(--bg);
+    color:var(--white);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
 }
 
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    border-bottom: 1px solid #202b42;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 8%;
+    border-bottom:1px solid #202b42;
 }
 
 .logo {
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    font-size:19px;
+    font-weight:bold;
+    letter-spacing:1px;
 }
 
-.logo span {
-    color: #5277ff;
-}
+.logo span {color:#5277ff;}
 
 .nav-label {
-    color: var(--muted);
-    font-size: 12px;
+    color:var(--muted);
+    font-size:12px;
 }
 
 .hero {
-    min-height: 75vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
+    min-height:75vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px;
 }
 
 .tag {
-    color: #85a0ff;
-    border: 1px solid #2448D8;
-    border-radius: 30px;
-    padding: 9px 18px;
-    font-size: 12px;
-    margin-bottom: 30px;
-    letter-spacing: 2px;
+    color:#85a0ff;
+    border:1px solid var(--blue);
+    border-radius:30px;
+    padding:9px 18px;
+    font-size:12px;
+    margin-bottom:30px;
+    letter-spacing:2px;
 }
 
 h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    font-weight: 900;
-    line-height: 1.1;
-    max-width: 850px;
+    font-size:clamp(38px,7vw,75px);
+    font-weight:900;
+    line-height:1.1;
+    max-width:850px;
 }
 
-h1 span {
-    color: #5277ff;
-}
+h1 span {color:#5277ff;}
 
 .description {
-    max-width: 600px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin: 25px 0;
+    max-width:600px;
+    color:var(--muted);
+    line-height:1.8;
+    margin:25px 0;
 }
 
 .button {
-    display: inline-block;
-    background: var(--blue);
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 17px 35px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+    display:inline-block;
+    background:var(--blue);
+    color:white;
+    border:none;
+    border-radius:7px;
+    padding:15px 25px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
 }
 
 .button:hover {
-    background: #4265ed;
-    transform: translateY(-2px);
+    background:#4265ed;
+    transform:translateY(-2px);
+}
+
+.button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
 }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px;
-    width: 100%;
-    max-width: 850px;
-    margin-top: 55px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+    width:100%;
+    max-width:850px;
+    margin-top:55px;
 }
 
 .card {
-    background: var(--surface);
-    border: 1px solid #26344e;
-    padding: 24px;
-    border-radius: 12px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:24px;
+    border-radius:12px;
 }
 
 .card h3 {
-    margin-bottom: 12px;
-    color: #7893ff;
+    margin-bottom:12px;
+    color:#7893ff;
 }
 
 .card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-footer {
-    border-top: 1px solid #202b42;
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-    font-size: 12px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
 }
 
 #reveal {
-    display: none;
-    max-width: 750px;
-    margin: 60px auto;
-    padding: 25px;
+    display:none;
+    max-width:900px;
+    margin:45px auto;
+    padding:20px;
 }
 
-.reveal-box {
-    background: var(--surface);
-    border: 1px solid #941B12;
-    border-radius: 15px;
-    padding: 35px;
+.panel {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:30px;
+    margin-bottom:22px;
 }
 
 .warning {
-    color: #ff625b;
-    font-size: 13px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    margin-bottom: 20px;
+    color:#ff625b;
+    font-size:13px;
+    letter-spacing:2px;
+    font-weight:bold;
+    margin-bottom:20px;
 }
 
-.reveal-box h2 {
-    font-size: clamp(27px, 5vw, 43px);
-    margin-bottom: 20px;
-    line-height: 1.2;
+.panel h2 {
+    font-size:clamp(25px,5vw,38px);
+    margin-bottom:18px;
+    line-height:1.2;
 }
 
-.reveal-box h2 span {
-    color: #ff625b;
-}
+.panel h2 span {color:#ff625b;}
 
-.reveal-box p {
-    color: var(--muted);
-    line-height: 1.8;
-    margin: 15px 0;
+.panel p {
+    color:var(--muted);
+    line-height:1.8;
+    margin:13px 0;
 }
 
 .lesson {
-    background: #17243c;
-    padding: 20px;
-    margin-top: 25px;
-    border-radius: 9px;
-    line-height: 1.9;
+    background:#17243c;
+    padding:20px;
+    margin-top:20px;
+    border-radius:9px;
+    line-height:1.9;
 }
 
 .lesson li {
-    margin-left: 20px;
-    color: var(--muted);
+    margin-left:20px;
+    color:var(--muted);
+}
+
+.blue {color:#7893ff;}
+.green {color:var(--green);}
+
+.device-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+    margin-top:22px;
+}
+
+.info-card {
+    background:#17243c;
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:9px;
+    overflow-wrap:anywhere;
+}
+
+.info-card small {
+    display:block;
+    color:var(--muted);
+    margin-bottom:9px;
+}
+
+.info-card strong {
+    font-size:14px;
+    color:white;
+}
+
+.notice {
+    background:#182b40;
+    border-left:4px solid #5277ff;
+    padding:17px;
+    border-radius:6px;
+    color:var(--muted);
+    line-height:1.7;
+    margin:18px 0;
+}
+
+.status {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:15px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.quiz-option {
+    display:block;
+    width:100%;
+    text-align:left;
+    background:#17243c;
+    border:1px solid var(--border);
+    color:white;
+    padding:14px;
+    border-radius:8px;
+    margin:10px 0;
+    cursor:pointer;
+}
+
+.quiz-option:hover {border-color:#5277ff;}
+
+#quiz-result {
+    margin-top:15px;
+    line-height:1.7;
+    color:var(--muted);
 }
 
 .back {
-    margin-top: 25px;
-    background: transparent;
-    border: 1px solid #5277ff;
+    background:transparent;
+    border:1px solid #5277ff;
+    margin-top:12px;
+}
+
+footer {
+    border-top:1px solid #202b42;
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
 }
 
 @media(max-width:600px) {
-    nav {
-        padding: 18px 5%;
-    }
-
-    .nav-label {
-        display: none;
-    }
-
-    .hero {
-        padding: 45px 18px;
-    }
-
-    .reveal-box {
-        padding: 24px;
-    }
+    nav {padding:18px 5%;}
+    .nav-label {display:none;}
+    .hero {padding:45px 18px;}
+    .panel {padding:21px;}
 }
 </style>
 </head>
@@ -227,14 +290,14 @@ footer {
     <div class="logo">
         CYBER-SEC <span>SOCIETY</span>
     </div>
-
     <div class="nav-label">
         PAF-IAST | CYBERSECURITY COMMUNITY
     </div>
 </nav>
 
-<main id="landing">
+<!-- LANDING PAGE -->
 
+<main id="landing">
 <section class="hero">
 
     <div class="tag">
@@ -248,8 +311,8 @@ footer {
 
     <p class="description">
         Discover cybersecurity challenges, sharpen your
-        technical skills, and explore the world of ethical
-        hacking through practical learning.
+        technical skills, and explore ethical hacking
+        through practical learning.
     </p>
 
     <button class="button" onclick="explore()">
@@ -274,13 +337,14 @@ footer {
         </div>
 
     </div>
-
 </section>
 </main>
 
+<!-- AWARENESS SECTION -->
+
 <section id="reveal">
 
-    <div class="reveal-box">
+    <div class="panel">
 
         <div class="warning">
             ⚠ CYBERSECURITY AWARENESS SIMULATION
@@ -292,54 +356,196 @@ footer {
         </h2>
 
         <p>
-            This was an educational QR-code security demonstration
+            This is an educational QR-code security demonstration
             organized by Cyber-Sec Society.
         </p>
 
         <p>
-            You expected a new CTF platform because the QR code
-            was presented with an official-looking announcement.
-            You trusted the context before independently verifying
-            the destination.
+            An official-looking announcement can create trust.
+            A person may scan a QR code without checking
+            where it leads.
         </p>
 
         <div class="lesson">
-
-            <strong>WHAT JUST HAPPENED?</strong>
-
+            <strong class="blue">WHAT JUST HAPPENED?</strong>
             <ul>
                 <li>A QR code directed you to a webpage.</li>
                 <li>The announcement created an expectation.</li>
                 <li>You were encouraged to trust the destination.</li>
                 <li>You reached a controlled awareness simulation.</li>
             </ul>
+        </div>
+
+        <div class="lesson">
+            <strong class="blue">HOW TO PROTECT YOURSELF</strong>
+            <ul>
+                <li>Preview a QR code's destination.</li>
+                <li>Verify the website domain.</li>
+                <li>Never enter credentials on unverified websites.</li>
+                <li>Be careful with unexpected permission requests.</li>
+                <li>Check for misspelled or suspicious URLs.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- DEVICE INFORMATION -->
+
+    <div class="panel">
+
+        <div class="warning">
+            DEVICE PRIVACY LAB
+        </div>
+
+        <h2>WHAT CAN A WEBSITE <span>SEE?</span></h2>
+
+        <p>
+            Websites can access certain browser and device
+            information. This demonstration displays the
+            information below locally on your device.
+        </p>
+
+        <div class="notice">
+            <strong>Privacy notice:</strong>
+            Nothing displayed in this section is uploaded
+            or transmitted to the project owner.
+            GPS access is optional and requires your permission.
+        </div>
+
+        <div class="device-grid">
+
+            <div class="info-card">
+                <small>Browser information</small>
+                <strong id="browser">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Operating system hint</small>
+                <strong id="os">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Screen resolution</small>
+                <strong id="screen">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Browser language</small>
+                <strong id="language">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Time zone</small>
+                <strong id="timezone">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Cookies enabled</small>
+                <strong id="cookies">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Platform hint</small>
+                <strong id="platform">Loading...</strong>
+            </div>
+
+            <div class="info-card">
+                <small>Browser connection</small>
+                <strong id="connection">Loading...</strong>
+            </div>
 
         </div>
 
         <div class="lesson">
+            <strong class="blue">OPTIONAL GPS DEMONSTRATION</strong>
 
-            <strong>HOW TO PROTECT YOURSELF</strong>
+            <p>
+                Your browser can request permission to access
+                your device's location. Choose the button below
+                if you want to see how location permissions work.
+            </p>
 
-            <ul>
-                <li>Preview a QR code's destination before opening it.</li>
-                <li>Verify the website's domain.</li>
-                <li>Never enter credentials into unverified websites.</li>
-                <li>Be careful with unexpected permission requests.</li>
-                <li>Remember that an official-looking flyer proves nothing.</li>
-            </ul>
+            <button class="button" id="gps-button" onclick="getLocation()">
+                REQUEST MY GPS LOCATION
+            </button>
+
+            <div id="gps-status" class="status" aria-live="polite">
+                Location has not been requested.
+            </div>
+
+            <div class="device-grid" id="gps-results" hidden>
+
+                <div class="info-card">
+                    <small>Latitude</small>
+                    <strong id="latitude">—</strong>
+                </div>
+
+                <div class="info-card">
+                    <small>Longitude</small>
+                    <strong id="longitude">—</strong>
+                </div>
+
+                <div class="info-card">
+                    <small>Accuracy</small>
+                    <strong id="accuracy">—</strong>
+                </div>
+
+                <div class="info-card">
+                    <small>Location timestamp</small>
+                    <strong id="gps-time">—</strong>
+                </div>
+
+            </div>
 
         </div>
 
+    </div>
+
+    <!-- PHISHING QUIZ -->
+
+    <div class="panel">
+
+        <div class="warning">
+            TEST YOUR CYBERSECURITY KNOWLEDGE
+        </div>
+
+        <h2>QR SECURITY <span>CHALLENGE</span></h2>
+
         <p>
-            <strong style="color:#7893ff;">
-                THINK BEFORE YOU SCAN. VERIFY BEFORE YOU TRUST.
-            </strong>
+            You scan a QR code on a random poster.
+            The website opens and requests your university
+            login credentials. What should you do?
+        </p>
+
+        <button class="quiz-option" onclick="answer(0)">
+            A. Enter my credentials immediately.
+        </button>
+
+        <button class="quiz-option" onclick="answer(1)">
+            B. Verify the domain and report suspicious activity.
+        </button>
+
+        <button class="quiz-option" onclick="answer(2)">
+            C. Share my password with a friend first.
+        </button>
+
+        <div id="quiz-result" aria-live="polite">
+            Select an answer to test your knowledge.
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2 class="green">THINK BEFORE YOU SCAN.</h2>
+        <p>
+            A QR code is simply another way to open a link.
+            It does not make a website trustworthy.
+            Verify before you trust.
         </p>
 
         <button class="button back" onclick="goBack()">
-            RETURN TO HOMEPAGE
+            ← RETURN TO HOMEPAGE
         </button>
-
     </div>
 
 </section>
@@ -347,34 +553,181 @@ footer {
 <footer>
     Cyber-Sec Society | PAF-IAST
     <br><br>
+    QR-Trace | Educational Security Demonstration
+    <br>
     Learn. Practice. Defend.
 </footer>
 
 <script>
+
+/* NAVIGATION */
+
 function explore() {
-
     document.getElementById("landing").style.display = "none";
-
     document.getElementById("reveal").style.display = "block";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function goBack() {
-
     document.getElementById("reveal").style.display = "none";
-
     document.getElementById("landing").style.display = "block";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* DEVICE INFORMATION
+   Information remains in this browser only.
+*/
+
+function detectBrowser() {
+    const ua = navigator.userAgent;
+
+    if (/Edg\//.test(ua)) return "Microsoft Edge";
+    if (/OPR\//.test(ua)) return "Opera";
+    if (/Chrome\//.test(ua)) return "Google Chrome";
+    if (/Firefox\//.test(ua)) return "Mozilla Firefox";
+    if (/Safari\//.test(ua)) return "Safari";
+
+    return "Other / Unknown";
+}
+
+function detectOS() {
+    const ua = navigator.userAgent;
+
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+
+    return "Unknown";
+}
+
+function loadDeviceInfo() {
+
+    document.getElementById("browser").textContent =
+        detectBrowser();
+
+    document.getElementById("os").textContent =
+        detectOS();
+
+    document.getElementById("screen").textContent =
+        screen.width + " × " + screen.height;
+
+    document.getElementById("language").textContent =
+        navigator.language || "Unavailable";
+
+    document.getElementById("timezone").textContent =
+        Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    document.getElementById("cookies").textContent =
+        navigator.cookieEnabled ? "Enabled" : "Disabled";
+
+    document.getElementById("platform").textContent =
+        navigator.platform || "Not provided";
+
+    const network = navigator.connection;
+
+    document.getElementById("connection").textContent =
+        network && network.effectiveType
+        ? network.effectiveType
+        : "Not available";
+}
+
+/* OPTIONAL GPS
+   Runs only after the visitor clicks the button
+   and grants browser permission.
+*/
+
+function getLocation() {
+
+    const status = document.getElementById("gps-status");
+    const button = document.getElementById("gps-button");
+
+    if (!navigator.geolocation) {
+        status.textContent =
+            "Geolocation is not supported by this browser.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent =
+        "Waiting for your browser's location permission...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const coords = position.coords;
+
+            document.getElementById("latitude").textContent =
+                coords.latitude.toFixed(6);
+
+            document.getElementById("longitude").textContent =
+                coords.longitude.toFixed(6);
+
+            document.getElementById("accuracy").textContent =
+                "±" + Math.round(coords.accuracy) + " metres";
+
+            document.getElementById("gps-time").textContent =
+                new Date(position.timestamp).toLocaleString();
+
+            document.getElementById("gps-results").hidden = false;
+
+            status.textContent =
+                "Location successfully displayed locally. " +
+                "It has not been uploaded or transmitted.";
+
+            button.disabled = false;
+        },
+
+        function(error) {
+
+            const messages = {
+                1: "Permission denied. No location was accessed.",
+                2: "Location information is unavailable.",
+                3: "Location request timed out."
+            };
+
+            status.textContent =
+                messages[error.code] || "Unable to access location.";
+
+            button.disabled = false;
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:15000,
+            maximumAge:0
+        }
+    );
+}
+
+/* AWARENESS QUIZ */
+
+function answer(choice) {
+
+    const result = document.getElementById("quiz-result");
+
+    if (choice === 1) {
+        result.innerHTML =
+            '<span class="green"><strong>CORRECT!</strong></span>' +
+            '<br>Always verify the domain and report suspicious websites.';
+    } else {
+        result.innerHTML =
+            '<span style="color:#ff625b"><strong>INCORRECT.</strong></span>' +
+            '<br>Never enter credentials into an unverified website. ' +
+            'Check the destination first.';
+    }
+}
+
+/* INITIALIZE */
+
+loadDeviceInfo();
+
 </script>
 
 </body>
 </html>
+
