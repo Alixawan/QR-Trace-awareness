@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber-Sec Society | CTF Platform</title>
+
+<style>
+:root {
+    --blue: #2448D8;
+    --navy: #000E70;
+    --bg: #090D18;
+    --surface: #10182B;
+    --white: #F4F6FC;
+    --muted: #A6B0C7;
+    --red: #941B12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #202b42;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #5277ff;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.tag {
+    color: #85a0ff;
+    border: 1px solid #2448D8;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 12px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 850px;
+}
+
+h1 span {
+    color: #5277ff;
+}
+
+.description {
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.button {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 17px 35px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.button:hover {
+    background: #4265ed;
+    transform: translateY(-2px);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 850px;
+    margin-top: 55px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid #26344e;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #7893ff;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    border-top: 1px solid #202b42;
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#reveal {
+    display: none;
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 25px;
+}
+
+.reveal-box {
+    background: var(--surface);
+    border: 1px solid #941B12;
+    border-radius: 15px;
+    padding: 35px;
+}
+
+.warning {
+    color: #ff625b;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.reveal-box h2 {
+    font-size: clamp(27px, 5vw, 43px);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.reveal-box h2 span {
+    color: #ff625b;
+}
+
+.reveal-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.lesson {
+    background: #17243c;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 9px;
+    line-height: 1.9;
+}
+
+.lesson li {
+    margin-left: 20px;
+    color: var(--muted);
+}
+
+.back {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #5277ff;
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .reveal-box {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        CYBER-SEC <span>SOCIETY</span>
+    </div>
+
+    <div class="nav-label">
+        PAF-IAST | CYBERSECURITY COMMUNITY
+    </div>
+</nav>
+
+<main id="landing">
+
+<section class="hero">
+
+    <div class="tag">
+        CYBER-SEC SOCIETY PRESENTS
+    </div>
+
+    <h1>
+        THE NEXT GENERATION
+        OF <span>CYBER DEFENDERS</span>
+    </h1>
+
+    <p class="description">
+        Discover cybersecurity challenges, sharpen your
+        technical skills, and explore the world of ethical
+        hacking through practical learning.
+    </p>
+
+    <button class="button" onclick="explore()">
+        EXPLORE PLATFORM →
+    </button>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Web Security</h3>
+            <p>Explore web vulnerabilities and application security.</p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Forensics</h3>
+            <p>Discover evidence analysis and digital investigation.</p>
+        </div>
+
+        <div class="card">
+            <h3>CTF Challenges</h3>
+            <p>Build your problem-solving and technical skills.</p>
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+<section id="reveal">
+
+    <div class="reveal-box">
+
+        <div class="warning">
+            ⚠ CYBERSECURITY AWARENESS SIMULATION
+        </div>
+
+        <h2>
+            YOU JUST EXPERIENCED
+            <span>SOCIAL ENGINEERING.</span>
+        </h2>
+
+        <p>
+            This was an educational QR-code security demonstration
+            organized by Cyber-Sec Society.
+        </p>
+
+        <p>
+            You expected a new CTF platform because the QR code
+            was presented with an official-looking announcement.
+            You trusted the context before independently verifying
+            the destination.
+        </p>
+
+        <div class="lesson">
+
+            <strong>WHAT JUST HAPPENED?</strong>
+
+            <ul>
+                <li>A QR code directed you to a webpage.</li>
+                <li>The announcement created an expectation.</li>
+                <li>You were encouraged to trust the destination.</li>
+                <li>You reached a controlled awareness simulation.</li>
+            </ul>
+
+        </div>
+
+        <div class="lesson">
+
+            <strong>HOW TO PROTECT YOURSELF</strong>
+
+            <ul>
+                <li>Preview a QR code's destination before opening it.</li>
+                <li>Verify the website's domain.</li>
+                <li>Never enter credentials into unverified websites.</li>
+                <li>Be careful with unexpected permission requests.</li>
+                <li>Remember that an official-looking flyer proves nothing.</li>
+            </ul>
+
+        </div>
+
+        <p>
+            <strong style="color:#7893ff;">
+                THINK BEFORE YOU SCAN. VERIFY BEFORE YOU TRUST.
+            </strong>
+        </p>
+
+        <button class="button back" onclick="goBack()">
+            RETURN TO HOMEPAGE
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    Cyber-Sec Society | PAF-IAST
+    <br><br>
+    Learn. Practice. Defend.
+</footer>
+
+<script>
+function explore() {
+
+    document.getElementById("landing").style.display = "none";
+
+    document.getElementById("reveal").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function goBack() {
+
+    document.getElementById("reveal").style.display = "none";
+
+    document.getElementById("landing").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
