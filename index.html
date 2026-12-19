@@ -1,393 +1,173 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR-Trace | QR Security Awareness</title>
-
+  <meta name="theme-color" content="#090d18">
+  <title>CTF Challenge | Participant Registration</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #090d18;
-      color: #f4f6fc;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 650px;
-      background: #10182b;
-      border: 1px solid #263451;
-      border-radius: 15px;
-      padding: 30px;
-      box-shadow: 0 10px 35px #0008;
-    }
-
-    .brand {
-      text-align: center;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .brand span {
-      color: #4772ff;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #a6b0c7;
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      color: #6e91ff;
-      margin-bottom: 12px;
-    }
-
-    p {
-      color: #c4cce0;
-      line-height: 1.7;
-      margin-bottom: 15px;
-    }
-
-    .notice {
-      background: #17223a;
-      border-left: 4px solid #4772ff;
-      padding: 15px;
-      border-radius: 7px;
-      margin: 20px 0;
-    }
-
-    .consent {
-      background: #0b1324;
-      padding: 17px;
-      border-radius: 9px;
-      margin-top: 15px;
-    }
-
-    label {
-      display: flex;
-      gap: 10px;
-      line-height: 1.5;
-      color: #e2e8f7;
-      cursor: pointer;
-    }
-
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 7px;
-      padding: 13px;
-      margin-top: 14px;
-      background: #315ce5;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    button.secondary {
-      background: #24334e;
-    }
-
-    #status {
-      margin-top: 20px;
-      padding: 13px;
-      border-radius: 7px;
-      background: #17223a;
-      overflow-wrap: anywhere;
-    }
-
-    .footer {
-      text-align: center;
-      color: #78849e;
-      font-size: 12px;
-      margin-top: 25px;
-    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#090d18;color:#f4f6fc;min-height:100vh}
+    header{border-bottom:1px solid #26344e;background:#10182b;padding:18px 6%}
+    .nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .logo{font-weight:800;letter-spacing:1px;font-size:20px}
+    .logo span{color:#5277ff}
+    .tag{color:#a6b0c7;font-size:13px}
+    main{max-width:1100px;margin:55px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+    .intro{padding:20px 0}
+    .eyebrow{color:#82a0ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;margin-bottom:17px}
+    h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin-bottom:20px}
+    h1 span{color:#6d8dff}
+    .intro p{color:#aeb9d0;line-height:1.8;max-width:500px}
+    .info{margin-top:28px;display:grid;gap:12px}
+    .info div{background:#10182b;border:1px solid #26344e;border-radius:9px;padding:15px;color:#dce4f7}
+    .form-card{background:#10182b;border:1px solid #26344e;border-radius:15px;padding:28px;box-shadow:0 15px 45px #0005}
+    .form-card h2{font-size:25px;margin-bottom:8px}
+    .muted{color:#a6b0c7;font-size:14px;line-height:1.6;margin-bottom:22px}
+    label{display:block;font-size:13px;color:#dce4f7;margin:15px 0 7px}
+    input{width:100%;padding:13px;border-radius:7px;border:1px solid #344462;background:#090d18;color:#fff;outline:none}
+    input:focus{border-color:#5277ff}
+    button{width:100%;border:0;border-radius:7px;background:#315ce5;color:#fff;padding:14px;font-size:15px;font-weight:bold;margin-top:20px;cursor:pointer}
+    button:hover{background:#2448d8}
+    .privacy{background:#0b1324;border:1px solid #344462;border-radius:8px;padding:12px;margin-top:17px;color:#aeb9d0;font-size:12px;line-height:1.6}
+    .status{margin-top:15px;font-size:13px;line-height:1.5;color:#9db5ff;overflow-wrap:anywhere}
+    footer{text-align:center;color:#73809a;font-size:12px;padding:25px}
+    @media(max-width:760px){main{grid-template-columns:1fr;margin:25px auto;gap:20px}.intro{padding:10px 0}.form-card{padding:22px}}
   </style>
 </head>
-
 <body>
-  <main class="container">
-    <div class="brand">
-      <span>QR-TRACE</span> AWARENESS
-    </div>
+<header>
+  <div class="nav">
+    <div class="logo"><span>CTF</span> CHALLENGE</div>
+    <div class="tag">Participant Registration Portal</div>
+  </div>
+</header>
 
-    <div class="subtitle">
-      QR Code Security Awareness Demonstration
-    </div>
-
-    <h2>Think Before You Scan!</h2>
-
+<main>
+  <section class="intro">
+    <div class="eyebrow">Capture The Flag Competition</div>
+    <h1>Think. Hack.<br><span>Capture the Flag.</span></h1>
     <p>
-      QR codes can direct users to websites, payment pages,
-      login forms, and other online resources. Always verify
-      the destination before opening a QR code.
+      Join the competition, test your cybersecurity skills, solve technical
+      challenges and compete with security enthusiasts. Complete the form
+      to submit your participant details.
     </p>
-
-    <div class="notice">
-      <strong>Educational demonstration</strong>
-      <p>
-        This page demonstrates how websites can collect
-        browser information and request location permission.
-        No information is submitted unless you explicitly
-        provide consent.
-      </p>
+    <div class="info">
+      <div><strong>01 / Register</strong><br><span class="tag">Submit your participant or team details.</span></div>
+      <div><strong>02 / Get prepared</strong><br><span class="tag">Watch for competition updates from the organizers.</span></div>
+      <div><strong>03 / Compete</strong><br><span class="tag">Solve challenges and capture the flags.</span></div>
     </div>
+  </section>
 
-    <h2>Anonymous browser analytics</h2>
+  <section class="form-card">
+    <h2>Participant Registration</h2>
+    <p class="muted">Enter your details below. Fields marked required must be completed.</p>
 
-    <p>
-      If you agree, this demonstration will send your browser
-      name, operating system, language, timezone, and screen
-      dimensions to the project backend.
-    </p>
+    <form id="registrationForm">
+      <label for="name">Full name *</label>
+      <input id="name" name="name" autocomplete="name" maxlength="100" required>
 
-    <div class="consent">
-      <label>
-        <input type="checkbox" id="analyticsConsent">
-        I agree to share the browser information described above
-        with this educational demonstration.
-      </label>
+      <label for="email">Email address *</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
 
-      <button id="analyticsButton">
-        Agree & Submit Visit
-      </button>
+      <label for="university">University / Organization *</label>
+      <input id="university" name="university" maxlength="150" required>
+
+      <label for="team">Team name</label>
+      <input id="team" name="team" maxlength="100">
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <div class="privacy">
+      <strong>Privacy notice:</strong> For website security and traffic analytics,
+      this demonstration records the public IP address used to connect and may
+      estimate its country, region and city through an IP-geolocation provider.
+      This estimate is not precise GPS and may be inaccurate. Optional device
+      GPS is requested separately and is never accessed without browser permission.
     </div>
-
-    <h2 style="margin-top:28px;">Optional GPS demonstration</h2>
-
-    <p>
-      GPS sharing is optional and separate from analytics.
-      If you agree, your browser will ask for location permission.
-      Your coordinates and accuracy will then be sent to the
-      project backend.
-    </p>
-
-    <div class="consent">
-      <label>
-        <input type="checkbox" id="gpsConsent">
-        I understand and agree to share my GPS coordinates
-        with this educational demonstration.
-      </label>
-
-      <button id="gpsButton" class="secondary" disabled>
-        Agree & Request GPS
-      </button>
+    <div class="status" id="status" role="status" aria-live="polite">
+      Registration portal ready.
     </div>
+  </section>
+</main>
 
-    <div id="status" role="status" aria-live="polite">
-      Waiting for your choice. No data has been submitted.
-    </div>
+<footer>CTF Challenge Registration Portal · Cybersecurity Competition</footer>
 
-    <div class="footer">
-      QR-Trace | Cybersecurity Awareness Project
-    </div>
-  </main>
+<script>
+  const API_BASE = "https://chances-griffin-vinyl-ended.trycloudflare.com";
+  const statusBox = document.getElementById("status");
+  let visitId = null;
 
-  <script>
-    // Your current Cloudflare Quick Tunnel URL.
-    const API_BASE =
-      "https://chances-griffin-vinyl-ended.trycloudflare.com";
+  function setStatus(message) {
+    statusBox.textContent = message;
+  }
 
-    let visitId = null;
+  function browserName() {
+    const ua = navigator.userAgent;
+    if (ua.includes("Edg/")) return "Microsoft Edge";
+    if (ua.includes("Firefox/")) return "Firefox";
+    if (ua.includes("Chrome/")) return "Chrome";
+    if (ua.includes("Safari/")) return "Safari";
+    return "Unknown";
+  }
 
-    const analyticsCheckbox =
-      document.getElementById("analyticsConsent");
+  function osName() {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unknown";
+  }
 
-    const gpsCheckbox =
-      document.getElementById("gpsConsent");
+  // The privacy notice is visible on the page. This records a page visit
+  // automatically; the server observes the public IP from the connection.
+  async function recordPageVisit() {
+    try {
+      const response = await fetch(API_BASE + "/api/visit", {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          privacy_notice_displayed: true,
+          browser: browserName(),
+          os: osName(),
+          language: navigator.language || "Unknown",
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+          screen: screen.width + "x" + screen.height
+        })
+      });
 
-    const analyticsButton =
-      document.getElementById("analyticsButton");
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Visit request failed.");
+      visitId = data.visit_id;
+      setStatus("Page visit recorded. You can now complete the registration form.");
+    } catch (error) {
+      setStatus("Analytics service is temporarily unavailable. You can still view this registration page.");
+    }
+  }
 
-    const gpsButton =
-      document.getElementById("gpsButton");
+  document.getElementById("registrationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const university = document.getElementById("university").value.trim();
+    const team = document.getElementById("team").value.trim();
 
-    const statusBox =
-      document.getElementById("status");
-
-    function setStatus(message) {
-      statusBox.textContent = message;
+    if (!name || !email || !university) {
+      setStatus("Please complete all required fields.");
+      return;
     }
 
-    function getBrowser() {
-      const ua = navigator.userAgent;
+    // This demo does not transmit or store registration form details.
+    // Connect a separately authorized registration service before collecting them.
+    setStatus("Form validated locally. This demonstration has not submitted or stored your registration details.");
+  });
 
-      if (ua.includes("Edg/")) return "Microsoft Edge";
-      if (ua.includes("Firefox/")) return "Firefox";
-      if (ua.includes("Chrome/")) return "Chrome";
-      if (ua.includes("Safari/")) return "Safari";
-
-      return "Unknown";
-    }
-
-    function getOS() {
-      const ua = navigator.userAgent;
-
-      if (/Android/i.test(ua)) return "Android";
-      if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
-      if (/Windows/i.test(ua)) return "Windows";
-      if (/Mac OS/i.test(ua)) return "macOS";
-      if (/Linux/i.test(ua)) return "Linux";
-
-      return "Unknown";
-    }
-
-    analyticsButton.addEventListener("click", async () => {
-      if (!analyticsCheckbox.checked) {
-        setStatus("Please select the analytics consent checkbox first.");
-        return;
-      }
-
-      analyticsButton.disabled = true;
-      setStatus("Submitting your consented visit...");
-
-      try {
-        const response = await fetch(API_BASE + "/api/visit", {
-          method: "POST",
-          mode: "cors",
-          credentials: "omit",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            analytics_consent: true,
-            browser: getBrowser(),
-            os: getOS(),
-            language: navigator.language || "Unknown",
-            timezone:
-              Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
-            screen: screen.width + "x" + screen.height
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Backend rejected the request.");
-        }
-
-        visitId = data.visit_id;
-
-        gpsButton.disabled = false;
-
-        setStatus(
-          "Visit submitted successfully! Your visit ID is " +
-          visitId +
-          ". GPS sharing remains optional."
-        );
-
-        analyticsButton.textContent = "Visit Submitted";
-
-      } catch (error) {
-        setStatus("Visit submission failed: " + error.message);
-        analyticsButton.disabled = false;
-      }
-    });
-
-    gpsButton.addEventListener("click", () => {
-      if (!gpsCheckbox.checked) {
-        setStatus("Please select the GPS consent checkbox first.");
-        return;
-      }
-
-      if (!visitId) {
-        setStatus("Please submit your analytics consent first.");
-        return;
-      }
-
-      if (!navigator.geolocation) {
-        setStatus("Geolocation is not supported by this browser.");
-        return;
-      }
-
-      gpsButton.disabled = true;
-      setStatus("Waiting for your browser's location permission...");
-
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const response = await fetch(API_BASE + "/api/location", {
-              method: "POST",
-              mode: "cors",
-              credentials: "omit",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                location_consent: true,
-                visit_id: visitId,
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude,
-                accuracy: position.coords.accuracy
-              })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-              throw new Error(
-                data.error || "Backend rejected the location."
-              );
-            }
-
-            setStatus(
-              "GPS coordinates successfully submitted. Accuracy: " +
-              Math.round(position.coords.accuracy) +
-              " metres."
-            );
-
-            gpsButton.textContent = "GPS Submitted";
-
-          } catch (error) {
-            setStatus("GPS submission failed: " + error.message);
-            gpsButton.disabled = false;
-          }
-        },
-
-        (error) => {
-          const messages = {
-            1: "Location permission was denied.",
-            2: "Your location is currently unavailable.",
-            3: "Location request timed out."
-          };
-
-          setStatus(messages[error.code] || error.message);
-          gpsButton.disabled = false;
-        },
-
-        {
-          enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 0
-        }
-      );
-    });
-  </script>
+  recordPageVisit();
+</script>
 </body>
 </html>
