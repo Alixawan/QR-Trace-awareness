@@ -1,118 +1,700 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
 <meta name="referrer" content="no-referrer">
+
 <title>CTF Challenge | Cyber-Sec Society</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:#f2f6ff;background:radial-gradient(ellipse at top left,#142956,transparent 55%),#080e1d;font:16px/1.6 system-ui,sans-serif;min-height:100vh}
-header,main,footer{width:min(1080px,92%);margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2b3d5f;padding:24px 0;font-weight:850;letter-spacing:.05em}
-span,small{color:#80a6ff}small{letter-spacing:.12em;font-weight:750}
-main{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:9vh 0;align-items:center}
-h1{font-size:clamp(40px,5.5vw,72px);letter-spacing:-.055em;line-height:1.06;margin:20px 0}
-h2{font-size:28px;line-height:1.2;margin:12px 0}
-p,footer,li{color:#b5c4e0}
-article,details{background:#101c34;border:1px solid #304569;border-radius:20px;padding:clamp(20px,3vw,34px)}
-button{display:block;width:100%;font:inherit;font-weight:700;padding:13px;border-radius:10px;border:1px solid #536c98;color:white;background:#1a2b48;margin:12px 0;cursor:pointer}
-#agree{background:#335fea;border-color:#648bff}
-button:disabled{opacity:.6;cursor:default}
-button:focus-visible,summary:focus-visible{outline:3px solid #8dedda}
-#status,#geoResult{color:#87eed4;overflow-wrap:anywhere}
-details{margin-top:22px;padding:16px 20px}
-summary{cursor:pointer;font-weight:bold}
-footer{border-top:1px solid #2b3d5f;padding:22px 0;font-size:14px}
-[hidden]{display:none!important}
-@media(max-width:760px){main{display:block;padding:32px 0}article{margin-top:26px}header{font-size:14px}header small{display:none}}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#070d19;
+    color:#f2f5ff;
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+}
+
+header{
+    background:#101a2e;
+    padding:22px 6%;
+    border-bottom:1px solid #263957;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1100px;
+    margin:auto;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.blue{
+    color:#5285ff;
+}
+
+.tag{
+    color:#a6b7d1;
+    font-size:13px;
+}
+
+main{
+    max-width:1100px;
+    margin:65px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.eyebrow{
+    color:#82a5ff;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(38px,6vw,62px);
+    line-height:1.1;
+    margin-bottom:22px;
+}
+
+p{
+    color:#a6b7d1;
+    line-height:1.7;
+    margin:12px 0;
+}
+
+.card{
+    background:#101c32;
+    padding:25px;
+    border:1px solid #283d5c;
+    border-radius:15px;
+    margin-bottom:18px;
+}
+
+.feature{
+    background:#101c32;
+    padding:18px;
+    border:1px solid #283d5c;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.feature strong{
+    color:#82a5ff;
+}
+
+.feature p{
+    font-size:13px;
+    margin-bottom:0;
+}
+
+h2{
+    margin-bottom:16px;
+}
+
+button{
+    width:100%;
+    background:#315ce5;
+    border:none;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    margin-top:13px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2448d8;
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.secondary{
+    background:#263957;
+}
+
+.secondary:hover{
+    background:#354968;
+}
+
+.notice{
+    background:#0a1427;
+    border-left:4px solid #5285ff;
+    border-radius:8px;
+    padding:16px;
+    margin:18px 0;
+}
+
+.notice p{
+    font-size:13px;
+}
+
+.status{
+    color:#36d69c;
+    font-size:14px;
+    margin-top:18px;
+    line-height:1.7;
+}
+
+.result{
+    background:#080f20;
+    border-radius:9px;
+    padding:16px;
+    margin-top:15px;
+    overflow-wrap:anywhere;
+}
+
+.warning{
+    background:#301b25;
+    border:1px solid #823543;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.warning h3{
+    color:#ff8b99;
+}
+
+.warning li{
+    color:#e7bdc4;
+    line-height:1.8;
+    margin-left:20px;
+}
+
+footer{
+    border-top:1px solid #263957;
+    padding:25px;
+    text-align:center;
+    color:#8798b5;
+    font-size:13px;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+@media(max-width:760px){
+
+    main{
+        grid-template-columns:1fr;
+        margin:30px auto;
+        gap:25px;
+    }
+
+    .nav .tag{
+        display:none;
+    }
+
+    .card{
+        padding:20px;
+    }
+}
+
 </style>
+
 </head>
+
 <body>
-<header><div><span>CYBER-SEC</span> SOCIETY</div><small>PAF-IAST / CTF</small></header>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+<span class="blue">CYBER-SEC</span> SOCIETY
+</div>
+
+<div class="tag">
+PAF-IAST | CTF Competition
+</div>
+
+</div>
+
+</header>
+
 <main>
+
 <section>
-<small>CAPTURE THE FLAG</small>
-<h1>Think. Hack.<br><span>Capture the flag.</span></h1>
-<p>Join the QR security challenge. Before you tap, check the address in your browser. Can you tell who hosts this page?</p>
-<details><summary>Reveal the answer</summary>
-<p>On the event link, the host is <b>alixawan.github.io</b>. The words after the first slash identify a project. A familiar logo alone cannot tell you who runs a site.</p></details>
-<details><summary>Optional device privacy demo</summary>
-<p>These results stay on this screen. They are separate from check-in.</p>
-<button id="device">Show browser settings</button><p id="settings"></p>
-<button id="geo">Show my location on this screen</button><p id="geoResult" role="status"></p>
-<button id="clear">Clear results</button>
-</details>
+
+<div class="eyebrow">
+CAPTURE THE FLAG COMPETITION
+</div>
+
+<h1>
+Think. Hack.<br>
+<span class="blue">Capture the Flag.</span>
+</h1>
+
+<p>
+Explore cybersecurity challenges, test your
+technical knowledge and develop practical
+problem-solving skills.
+</p>
+
+<div class="feature">
+
+<strong>01 / Web Security</strong>
+
+<p>
+Explore web application security concepts.
+</p>
+
+</div>
+
+<div class="feature">
+
+<strong>02 / Digital Forensics</strong>
+
+<p>
+Discover hidden evidence and digital clues.
+</p>
+
+</div>
+
+<div class="feature">
+
+<strong>03 / Cryptography</strong>
+
+<p>
+Learn about encryption and secure communication.
+</p>
+
+</div>
+
+<div class="feature">
+
+<strong>04 / Cybersecurity Awareness</strong>
+
+<p>
+Understand online privacy and QR security risks.
+</p>
+
+</div>
+
 </section>
-<article>
-<small>QR-TRACE / EVENT DESK</small>
-<h2>Optional check-in</h2>
-<p>Tap Agree to add one entry to the organizer’s Kali dashboard. Each new check-in counts, even on the same phone.</p>
-<p>The app stores a random receipt and the time. It saves no name, IP address, device details or location. GitHub hosts this page and Cloudflare handles the check-in connection. Both may process network data.</p>
-<button id="agree">Agree and check in</button>
-<button id="decline">Continue without checking in</button>
-<p id="status" role="status" aria-live="polite">No check-in sent.</p>
-<button id="again" hidden>Start another check-in</button>
-<div id="lesson" hidden><h3>Before your next scan</h3><p>Preview the destination, verify the domain with the organizer and question unexpected requests for passwords or location access.</p></div>
-</article>
+
+<section>
+
+<div class="card">
+
+<div class="eyebrow">
+PARTICIPANT PORTAL
+</div>
+
+<h2>Event Check-in</h2>
+
+<p>
+Welcome to the Cyber-Sec Society CTF demonstration.
+</p>
+
+<div class="notice">
+
+<strong>Participant Consent</strong>
+
+<p>
+Agreeing sends a random check-in receipt
+to the organizer's event dashboard.
+The application stores the receipt and time.
+</p>
+
+<p>
+The hosting and connection providers may
+process network information.
+</p>
+
+</div>
+
+<button id="agree">
+Agree and Check In
+</button>
+
+<button id="decline" class="secondary">
+Continue Without Checking In
+</button>
+
+<div class="status" id="status" role="status">
+Waiting for your choice.
+</div>
+
+<button id="again" hidden>
+Start Another Check-in
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Location Privacy Lab</h2>
+
+<p>
+Discover the difference between an IP-based
+location estimate and device location.
+</p>
+
+<div class="result">
+
+<h3 class="blue">IP Location Example</h3>
+
+<p>Example IP: 192.0.2.42</p>
+<p>Country: Pakistan</p>
+<p>City: Karachi</p>
+
+<p>
+This is a simulated example.
+No IP lookup has been performed.
+</p>
+
+</div>
+
+<div class="notice">
+
+<strong>Optional Device Location</strong>
+
+<p>
+Your browser may request permission.
+Your coordinates will appear only on
+your own screen.
+</p>
+
+</div>
+
+<button id="gps">
+Show My Device Location
+</button>
+
+<div class="result" id="gpsResult" hidden>
+
+<p id="latitude"></p>
+<p id="longitude"></p>
+<p id="accuracy"></p>
+
+</div>
+
+<div class="status" id="gpsStatus" role="status">
+Location not requested.
+</div>
+
+<button id="clear" class="secondary">
+Clear Location
+</button>
+
+<button id="reveal" class="secondary">
+Reveal Security Lesson
+</button>
+
+<div class="warning" id="lesson" hidden>
+
+<h3>THINK BEFORE YOU SCAN!</h3>
+
+<p>
+A QR code can redirect you to any website.
+A professional design does not establish trust.
+</p>
+
+<ul>
+
+<li>Verify the website domain.</li>
+
+<li>Inspect unexpected QR codes.</li>
+
+<li>Review location permission requests.</li>
+
+<li>Protect your personal information.</li>
+
+<li>Never enter passwords on suspicious websites.</li>
+
+</ul>
+
+<p>
+IP-based location estimates can identify
+the wrong city. Device location can also
+contain measurement errors.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
 </main>
-<footer>Cyber-Sec Society · QR security demonstration · Check-in does not register a team.</footer>
+
+<footer>
+
+Cyber-Sec Society | PAF-IAST
+<br><br>
+QR-Trace Educational Demonstration
+
+</footer>
+
 <script>
-const API_BASE = "https://when-effective-residential-fascinating.trycloudflare.com";
+
+const API_BASE =
+"https://when-effective-residential-fascinating.trycloudflare.com";
+
 const el = id => document.getElementById(id);
-let ticket = null, busy = false, finished = false;
-function reset(){
-  ticket = null; finished = false;
-  el('agree').disabled = el('decline').disabled = false;
-  el('agree').textContent = 'Agree and check in';
-  el('again').hidden = el('lesson').hidden = true;
-  el('status').textContent = 'Ready for a new check-in.';
-}
+
+let ticket = null;
+let busy = false;
+let completed = false;
+let locationVersion = 0;
+
+
 function finish(message){
-  finished = true;
-  el('status').textContent = message;
-  el('agree').disabled = el('decline').disabled = true;
-  el('again').hidden = el('lesson').hidden = false;
+
+    completed = true;
+
+    el("agree").disabled = true;
+    el("decline").disabled = true;
+
+    el("again").hidden = false;
+
+    el("status").textContent = message;
 }
-el('again').onclick = reset;
-el('decline').onclick = () => finish(ticket ? 'No further request sent. A previous attempt may have reached the desk.' : 'Skipped. No check-in sent.');
-el('agree').onclick = async () => {
-  if(busy || finished) return;
-  if(API_BASE.includes('REPLACE-ME')){
-    el('status').textContent='The organizer has not connected the event desk yet.';return;
-  }
-  busy = true;
-  el('agree').disabled = el('decline').disabled = true;
-  el('status').textContent = 'Sending your check-in…';
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(),12000);
-  try{
-    if(!ticket) ticket = crypto.randomUUID();
-    const r = await fetch(API_BASE+'/api/checkin',{
-      method:'POST', credentials:'omit', redirect:'error',
-      headers:{'Content-Type':'application/json'},signal:controller.signal,
-      body:JSON.stringify({consent:true,ticket})
+
+
+el("agree").addEventListener("click", async function(){
+
+    if(busy || completed){
+        return;
+    }
+
+    busy = true;
+
+    el("agree").disabled = true;
+    el("decline").disabled = true;
+
+    el("status").textContent =
+        "Connecting to event dashboard...";
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(function(){
+        controller.abort();
+    },12000);
+
+    try{
+
+        if(!ticket){
+            ticket = crypto.randomUUID();
+        }
+
+        const response = await fetch(
+            API_BASE + "/api/checkin",
+            {
+                method:"POST",
+                credentials:"omit",
+                redirect:"error",
+                signal:controller.signal,
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    consent:true,
+                    ticket:ticket
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(!response.ok || !data.saved){
+            throw new Error("Check-in failed");
+        }
+
+        finish("Successfully checked in!");
+
+    }catch(error){
+
+        el("status").textContent =
+            "Unable to confirm check-in. Please retry.";
+
+        el("agree").textContent =
+            "Retry Check-in";
+
+        el("agree").disabled = false;
+        el("decline").disabled = false;
+
+    }finally{
+
+        clearTimeout(timer);
+        busy = false;
+    }
+});
+
+
+el("decline").addEventListener("click", function(){
+
+    finish(
+        ticket
+        ? "No retry sent. An earlier attempt may have reached the dashboard."
+        : "Check-in skipped."
+    );
+
+});
+
+
+el("again").addEventListener("click", function(){
+
+    completed = false;
+    ticket = null;
+
+    el("agree").disabled = false;
+    el("decline").disabled = false;
+
+    el("agree").textContent =
+        "Agree and Check In";
+
+    el("again").hidden = true;
+
+    el("status").textContent =
+        "Ready for another check-in.";
+
+});
+
+
+el("gps").addEventListener("click", function(){
+
+    if(!navigator.geolocation){
+
+        el("gpsStatus").textContent =
+            "Location unavailable.";
+
+        return;
+    }
+
+    const version = ++locationVersion;
+
+    el("gps").disabled = true;
+
+    el("gpsResult").hidden = true;
+
+    el("gpsStatus").textContent =
+        "Waiting for location permission...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position){
+
+            if(version !== locationVersion){
+                return;
+            }
+
+            const c = position.coords;
+
+            el("latitude").textContent =
+                "Latitude: " + c.latitude.toFixed(6);
+
+            el("longitude").textContent =
+                "Longitude: " + c.longitude.toFixed(6);
+
+            el("accuracy").textContent =
+                "Accuracy: ±" +
+                Math.round(c.accuracy) + " metres";
+
+            el("gpsResult").hidden = false;
+
+            el("gpsStatus").textContent =
+                "Location displayed locally.";
+
+            el("gps").disabled = false;
+        },
+
+        function(error){
+
+            if(version !== locationVersion){
+                return;
+            }
+
+            const messages = {
+                1:"Location permission denied.",
+                2:"Location unavailable.",
+                3:"Location request timed out."
+            };
+
+            el("gpsStatus").textContent =
+                messages[error.code] ||
+                "Location request failed.";
+
+            el("gps").disabled = false;
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:15000,
+            maximumAge:0
+        }
+    );
+});
+
+
+function clearLocation(){
+
+    locationVersion++;
+
+    el("latitude").textContent = "";
+    el("longitude").textContent = "";
+    el("accuracy").textContent = "";
+
+    el("gpsResult").hidden = true;
+
+    el("gps").disabled = false;
+
+    el("gpsStatus").textContent =
+        "Location cleared.";
+}
+
+
+el("clear").addEventListener(
+    "click",
+    clearLocation
+);
+
+
+el("reveal").addEventListener("click", function(){
+
+    el("lesson").hidden = false;
+
+    el("lesson").scrollIntoView({
+        behavior:"smooth"
     });
-    if(!r.ok || (await r.json()).saved !== true) throw Error();
-    finish('Checked in. Your entry was saved.');
-  }catch{
-    el('status').textContent='Could not confirm your entry. Retry here to avoid counting it twice.';
-    el('agree').textContent='Retry this check-in';
-    el('agree').disabled = el('decline').disabled = false;
-  }finally{clearTimeout(timer);busy=false}
-};
-let version=0;
-el('device').onclick=()=>{el('settings').textContent=[navigator.language,screen.width+' × '+screen.height,Intl.DateTimeFormat().resolvedOptions().timeZone].join(' · ')};
-el('geo').onclick=()=>{
-  const v=++version, out=el('geoResult');
-  if(!navigator.geolocation){out.textContent='Location is unavailable.';return}
-  out.textContent='Waiting for permission…';
-  navigator.geolocation.getCurrentPosition(({coords:c})=>{
-    if(v===version)out.textContent=c.latitude.toFixed(5)+', '+c.longitude.toFixed(5)+' (±'+Math.round(c.accuracy)+' m)';
-  },()=>{if(v===version)out.textContent='Location unavailable or declined.'},{timeout:12000});
-};
-el('clear').onclick=()=>{version++;el('settings').textContent=el('geoResult').textContent=''};
-window.addEventListener('pagehide',()=>el('clear').click());
-window.addEventListener('pageshow',e=>{if(e.persisted && finished)reset()});
+
+});
+
+
+window.addEventListener("pagehide",clearLocation);
+
 </script>
-</body></html>
+
+</body>
+</html>
