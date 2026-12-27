@@ -1,173 +1,816 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <title>CTF Challenge | Participant Registration</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;background:#090d18;color:#f4f6fc;min-height:100vh}
-    header{border-bottom:1px solid #26344e;background:#10182b;padding:18px 6%}
-    .nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
-    .logo{font-weight:800;letter-spacing:1px;font-size:20px}
-    .logo span{color:#5277ff}
-    .tag{color:#a6b0c7;font-size:13px}
-    main{max-width:1100px;margin:55px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
-    .intro{padding:20px 0}
-    .eyebrow{color:#82a0ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;margin-bottom:17px}
-    h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin-bottom:20px}
-    h1 span{color:#6d8dff}
-    .intro p{color:#aeb9d0;line-height:1.8;max-width:500px}
-    .info{margin-top:28px;display:grid;gap:12px}
-    .info div{background:#10182b;border:1px solid #26344e;border-radius:9px;padding:15px;color:#dce4f7}
-    .form-card{background:#10182b;border:1px solid #26344e;border-radius:15px;padding:28px;box-shadow:0 15px 45px #0005}
-    .form-card h2{font-size:25px;margin-bottom:8px}
-    .muted{color:#a6b0c7;font-size:14px;line-height:1.6;margin-bottom:22px}
-    label{display:block;font-size:13px;color:#dce4f7;margin:15px 0 7px}
-    input{width:100%;padding:13px;border-radius:7px;border:1px solid #344462;background:#090d18;color:#fff;outline:none}
-    input:focus{border-color:#5277ff}
-    button{width:100%;border:0;border-radius:7px;background:#315ce5;color:#fff;padding:14px;font-size:15px;font-weight:bold;margin-top:20px;cursor:pointer}
-    button:hover{background:#2448d8}
-    .privacy{background:#0b1324;border:1px solid #344462;border-radius:8px;padding:12px;margin-top:17px;color:#aeb9d0;font-size:12px;line-height:1.6}
-    .status{margin-top:15px;font-size:13px;line-height:1.5;color:#9db5ff;overflow-wrap:anywhere}
-    footer{text-align:center;color:#73809a;font-size:12px;padding:25px}
-    @media(max-width:760px){main{grid-template-columns:1fr;margin:25px auto;gap:20px}.intro{padding:10px 0}.form-card{padding:22px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+
+<title>CTF Challenge | Cyber-Sec Society</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090d18;
+    color: #f4f6fc;
+    min-height: 100vh;
+}
+
+header {
+    background: #10182b;
+    border-bottom: 1px solid #26344e;
+    padding: 20px 6%;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #5285ff;
+}
+
+.tag {
+    color: #a6b0c7;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.intro {
+    padding: 20px 0;
+}
+
+.eyebrow {
+    color: #82a0ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+h1 {
+    font-size: clamp(34px,5vw,54px);
+    line-height: 1.08;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #6d8dff;
+}
+
+.intro p {
+    color: #aeb9d0;
+    line-height: 1.8;
+}
+
+.info {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+}
+
+.info div {
+    background: #10182b;
+    border: 1px solid #26344e;
+    border-radius: 9px;
+    padding: 17px;
+    line-height: 1.7;
+}
+
+.info strong {
+    color: #84a2ff;
+}
+
+.form-card {
+    background: #10182b;
+    border: 1px solid #26344e;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 15px 45px #0005;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.muted {
+    color: #a6b0c7;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #dce4f7;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #344462;
+    background: #090d18;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+input:focus {
+    border-color: #5277ff;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 7px;
+    background: #315ce5;
+    color: white;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #2448d8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #26344e;
+}
+
+.secondary:hover {
+    background: #354766;
+}
+
+.privacy {
+    background: #0b1324;
+    border: 1px solid #344462;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 20px;
+    color: #aeb9d0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.privacy strong {
+    color: #ffffff;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #9db5ff;
+    overflow-wrap: anywhere;
+}
+
+.results {
+    margin-top: 20px;
+    background: #090d18;
+    border: 1px solid #26344e;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.results h3 {
+    color: #6d8dff;
+    margin-bottom: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #26344e;
+    font-size: 13px;
+}
+
+.result-row span {
+    color: #a6b0c7;
+}
+
+.result-row strong {
+    color: #46d6a0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.warning {
+    background: #301b25;
+    border: 1px solid #823543;
+    color: #ff9aa7;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.success {
+    color: #46d6a0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: #73809a;
+    font-size: 12px;
+    padding: 25px;
+    border-top: 1px solid #26344e;
+    line-height: 1.8;
+}
+
+@media(max-width:760px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+        gap: 20px;
+    }
+
+    .intro {
+        padding: 10px 0;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .nav .tag {
+        display: none;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="nav">
-    <div class="logo"><span>CTF</span> CHALLENGE</div>
-    <div class="tag">Participant Registration Portal</div>
-  </div>
+    <div class="nav">
+        <div class="logo">
+            <span>CYBER-SEC</span> SOCIETY
+        </div>
+
+        <div class="tag">
+            PAF-IAST | CTF Challenge
+        </div>
+    </div>
 </header>
 
 <main>
-  <section class="intro">
-    <div class="eyebrow">Capture The Flag Competition</div>
-    <h1>Think. Hack.<br><span>Capture the Flag.</span></h1>
-    <p>
-      Join the competition, test your cybersecurity skills, solve technical
-      challenges and compete with security enthusiasts. Complete the form
-      to submit your participant details.
-    </p>
-    <div class="info">
-      <div><strong>01 / Register</strong><br><span class="tag">Submit your participant or team details.</span></div>
-      <div><strong>02 / Get prepared</strong><br><span class="tag">Watch for competition updates from the organizers.</span></div>
-      <div><strong>03 / Compete</strong><br><span class="tag">Solve challenges and capture the flags.</span></div>
+
+<section class="intro">
+
+    <div class="eyebrow">
+        CAPTURE THE FLAG COMPETITION
     </div>
-  </section>
 
-  <section class="form-card">
+    <h1>
+        Think. Hack.<br>
+        <span>Capture the Flag.</span>
+    </h1>
+
+    <p>
+        Test your cybersecurity knowledge, solve technical
+        challenges and compete with security enthusiasts.
+        Explore the world of ethical hacking through
+        practical cybersecurity challenges.
+    </p>
+
+    <div class="info">
+
+        <div>
+            <strong>01 / Web Security</strong><br>
+            <span class="tag">
+                Explore application security concepts.
+            </span>
+        </div>
+
+        <div>
+            <strong>02 / Digital Forensics</strong><br>
+            <span class="tag">
+                Investigate digital evidence and hidden clues.
+            </span>
+        </div>
+
+        <div>
+            <strong>03 / Cryptography</strong><br>
+            <span class="tag">
+                Learn about encryption and secure communication.
+            </span>
+        </div>
+
+        <div>
+            <strong>04 / Cybersecurity Awareness</strong><br>
+            <span class="tag">
+                Understand online privacy and social engineering.
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="form-card">
+
     <h2>Participant Registration</h2>
-    <p class="muted">Enter your details below. Fields marked required must be completed.</p>
 
-    <form id="registrationForm">
-      <label for="name">Full name *</label>
-      <input id="name" name="name" autocomplete="name" maxlength="100" required>
+    <p class="muted">
+        This is a registration simulation.
+        Use sample details to explore the demonstration.
+    </p>
 
-      <label for="email">Email address *</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+    <form id="registrationForm" autocomplete="off">
 
-      <label for="university">University / Organization *</label>
-      <input id="university" name="university" maxlength="150" required>
+        <label for="name">Full Name *</label>
+        <input
+            id="name"
+            placeholder="Enter a sample name"
+            maxlength="100"
+            required
+        >
 
-      <label for="team">Team name</label>
-      <input id="team" name="team" maxlength="100">
+        <label for="email">Email Address *</label>
+        <input
+            id="email"
+            type="email"
+            placeholder="participant@example.com"
+            maxlength="150"
+            required
+        >
 
-      <button type="submit">Submit Registration</button>
+        <label for="university">
+            University / Organization *
+        </label>
+
+        <input
+            id="university"
+            placeholder="Enter university name"
+            maxlength="150"
+            required
+        >
+
+        <label for="team">Team Name</label>
+
+        <input
+            id="team"
+            placeholder="Enter team name"
+            maxlength="100"
+        >
+
+        <button type="submit">
+            Validate Registration →
+        </button>
+
     </form>
 
+    <div class="status" id="formStatus" role="status">
+        Registration simulation ready.
+    </div>
+
     <div class="privacy">
-      <strong>Privacy notice:</strong> For website security and traffic analytics,
-      this demonstration records the public IP address used to connect and may
-      estimate its country, region and city through an IP-geolocation provider.
-      This estimate is not precise GPS and may be inaccurate. Optional device
-      GPS is requested separately and is never accessed without browser permission.
+
+        <strong>Optional Device Privacy Demonstration</strong>
+
+        <br><br>
+
+        Discover what information a website can access
+        through your browser.
+
+        Your device information will be displayed locally.
+        The demonstration does not upload your personal
+        information or GPS coordinates.
+
+        <button type="button" id="agree">
+            Agree & View Device Information
+        </button>
+
+        <button type="button" id="decline" class="secondary">
+            Continue Without Sharing
+        </button>
+
     </div>
-    <div class="status" id="status" role="status" aria-live="polite">
-      Registration portal ready.
+
+    <div id="results" class="results" hidden>
+
+        <h3>Device Information</h3>
+
+        <div class="result-row">
+            <span>Browser</span>
+            <strong id="browser">—</strong>
+        </div>
+
+        <div class="result-row">
+            <span>Operating System</span>
+            <strong id="os">—</strong>
+        </div>
+
+        <div class="result-row">
+            <span>Screen Resolution</span>
+            <strong id="screenSize">—</strong>
+        </div>
+
+        <div class="result-row">
+            <span>Language</span>
+            <strong id="language">—</strong>
+        </div>
+
+        <div class="result-row">
+            <span>Time Zone</span>
+            <strong id="timezone">—</strong>
+        </div>
+
+        <div class="result-row">
+            <span>Cookies</span>
+            <strong id="cookies">—</strong>
+        </div>
+
+        <div class="privacy">
+
+            <strong>Optional GPS Demonstration</strong>
+
+            <br><br>
+
+            Your browser may request location permission.
+            Your coordinates will only appear on this device.
+
+            <button type="button" id="gpsButton">
+                Show My GPS Location
+            </button>
+
+        </div>
+
+        <div id="gpsResults" hidden>
+
+            <div class="result-row">
+                <span>Latitude</span>
+                <strong id="latitude">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Longitude</span>
+                <strong id="longitude">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Accuracy</span>
+                <strong id="accuracy">—</strong>
+            </div>
+
+        </div>
+
+        <button type="button" id="clearButton"
+                class="secondary">
+            Clear My Information
+        </button>
+
     </div>
-  </section>
+
+    <div class="status" id="status"
+         role="status" aria-live="polite">
+        Waiting for your choice.
+    </div>
+
+    <div class="warning" id="awareness" hidden>
+
+        <strong>⚠ THINK BEFORE YOU SCAN!</strong>
+
+        <br><br>
+
+        You have participated in a cybersecurity
+        awareness demonstration.
+
+        <br><br>
+
+        A professional-looking website does not guarantee
+        that it is trustworthy.
+
+        <br><br>
+
+        • Verify the website domain.<br>
+        • Avoid suspicious QR codes.<br>
+        • Never share passwords with unknown websites.<br>
+        • Review permission requests carefully.<br>
+        • Protect your personal information.
+
+        <br><br>
+
+        <strong>
+            Stay Alert. Stay Secure.
+        </strong>
+
+    </div>
+
+</section>
+
 </main>
 
-<footer>CTF Challenge Registration Portal · Cybersecurity Competition</footer>
+<footer>
+    Cyber-Sec Society | PAF-IAST
+    <br>
+    Cybersecurity Educational Demonstration
+</footer>
 
 <script>
-  const API_BASE = "https://chances-griffin-vinyl-ended.trycloudflare.com";
-  const statusBox = document.getElementById("status");
-  let visitId = null;
 
-  function setStatus(message) {
-    statusBox.textContent = message;
-  }
+const byId = id => document.getElementById(id);
 
-  function browserName() {
+let consentActive = false;
+let requestVersion = 0;
+
+function setStatus(message) {
+    byId("status").textContent = message;
+}
+
+function browserName() {
+
     const ua = navigator.userAgent;
-    if (ua.includes("Edg/")) return "Microsoft Edge";
-    if (ua.includes("Firefox/")) return "Firefox";
-    if (ua.includes("Chrome/")) return "Chrome";
-    if (ua.includes("Safari/")) return "Safari";
-    return "Unknown";
-  }
 
-  function osName() {
+    if (/Edg|EdgiOS|EdgA/.test(ua))
+        return "Microsoft Edge";
+
+    if (/OPR/.test(ua))
+        return "Opera";
+
+    if (/SamsungBrowser/.test(ua))
+        return "Samsung Internet";
+
+    if (/Firefox|FxiOS/.test(ua))
+        return "Firefox";
+
+    if (/Chrome|CriOS/.test(ua))
+        return "Google Chrome";
+
+    if (/Safari/.test(ua))
+        return "Safari";
+
+    return "Unknown";
+}
+
+function osName() {
+
     const ua = navigator.userAgent;
-    if (/Android/i.test(ua)) return "Android";
-    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
-    if (/Windows/i.test(ua)) return "Windows";
-    if (/Mac OS/i.test(ua)) return "macOS";
-    if (/Linux/i.test(ua)) return "Linux";
+
+    if (/Android/i.test(ua))
+        return "Android";
+
+    if (/iPhone|iPad|iPod/i.test(ua))
+        return "iOS";
+
+    if (/Windows/i.test(ua))
+        return "Windows";
+
+    if (/Mac OS/i.test(ua))
+        return "macOS";
+
+    if (/Linux/i.test(ua))
+        return "Linux";
+
     return "Unknown";
-  }
+}
 
-  // The privacy notice is visible on the page. This records a page visit
-  // automatically; the server observes the public IP from the connection.
-  async function recordPageVisit() {
-    try {
-      const response = await fetch(API_BASE + "/api/visit", {
-        method: "POST",
-        mode: "cors",
-        credentials: "omit",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-          privacy_notice_displayed: true,
-          browser: browserName(),
-          os: osName(),
-          language: navigator.language || "Unknown",
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
-          screen: screen.width + "x" + screen.height
-        })
-      });
+function showAwareness() {
+    byId("awareness").hidden = false;
+}
 
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Visit request failed.");
-      visitId = data.visit_id;
-      setStatus("Page visit recorded. You can now complete the registration form.");
-    } catch (error) {
-      setStatus("Analytics service is temporarily unavailable. You can still view this registration page.");
+function showDeviceInformation() {
+
+    consentActive = true;
+
+    byId("browser").textContent = browserName();
+
+    byId("os").textContent = osName();
+
+    byId("screenSize").textContent =
+        window.screen.width + " × " +
+        window.screen.height;
+
+    byId("language").textContent =
+        navigator.language || "Unavailable";
+
+    byId("timezone").textContent =
+        Intl.DateTimeFormat()
+        .resolvedOptions().timeZone || "Unavailable";
+
+    byId("cookies").textContent =
+        navigator.cookieEnabled
+        ? "Enabled"
+        : "Disabled";
+
+    byId("results").hidden = false;
+
+    byId("agree").disabled = true;
+
+    setStatus(
+        "Device information displayed locally."
+    );
+
+    showAwareness();
+}
+
+function clearInformation() {
+
+    consentActive = false;
+    requestVersion++;
+
+    const fields = [
+        "browser",
+        "os",
+        "screenSize",
+        "language",
+        "timezone",
+        "cookies",
+        "latitude",
+        "longitude",
+        "accuracy"
+    ];
+
+    fields.forEach(function(field) {
+        byId(field).textContent = "—";
+    });
+
+    byId("results").hidden = true;
+    byId("gpsResults").hidden = true;
+    byId("agree").disabled = false;
+    byId("gpsButton").disabled = false;
+
+    setStatus("Device information cleared.");
+}
+
+byId("agree").addEventListener(
+    "click",
+    showDeviceInformation
+);
+
+byId("decline").addEventListener("click", function() {
+
+    clearInformation();
+
+    setStatus(
+        "Privacy demonstration declined."
+    );
+
+    showAwareness();
+});
+
+byId("clearButton").addEventListener(
+    "click",
+    clearInformation
+);
+
+byId("gpsButton").addEventListener("click", function() {
+
+    if (!consentActive) return;
+
+    if (!navigator.geolocation) {
+        setStatus("Geolocation is unavailable.");
+        return;
     }
-  }
 
-  document.getElementById("registrationForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const university = document.getElementById("university").value.trim();
-    const team = document.getElementById("team").value.trim();
+    const currentRequest = ++requestVersion;
 
-    if (!name || !email || !university) {
-      setStatus("Please complete all required fields.");
-      return;
+    byId("gpsButton").disabled = true;
+    byId("gpsResults").hidden = true;
+
+    setStatus("Waiting for location permission...");
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            if (!consentActive ||
+                currentRequest !== requestVersion) {
+                return;
+            }
+
+            byId("latitude").textContent =
+                position.coords.latitude.toFixed(6);
+
+            byId("longitude").textContent =
+                position.coords.longitude.toFixed(6);
+
+            byId("accuracy").textContent =
+                "±" +
+                Math.round(position.coords.accuracy) +
+                " metres";
+
+            byId("gpsResults").hidden = false;
+
+            byId("gpsButton").disabled = false;
+
+            setStatus(
+                "Location displayed locally on your device."
+            );
+        },
+
+        function(error) {
+
+            if (!consentActive ||
+                currentRequest !== requestVersion) {
+                return;
+            }
+
+            const errors = {
+                1: "Location permission denied.",
+                2: "Location unavailable.",
+                3: "Location request timed out."
+            };
+
+            setStatus(
+                errors[error.code] ||
+                "Unable to retrieve location."
+            );
+
+            byId("gpsButton").disabled = false;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+});
+
+byId("registrationForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = byId("name").value.trim();
+
+        const email = byId("email").value.trim();
+
+        const university =
+            byId("university").value.trim();
+
+        if (!name || !email || !university) {
+
+            byId("formStatus").textContent =
+                "Please complete all required fields.";
+
+            return;
+        }
+
+        byId("formStatus").textContent =
+            "Form validated successfully. No registration " +
+            "information was submitted or stored.";
+
+        byId("formStatus").classList.add("success");
+
+        this.reset();
+
+        showAwareness();
     }
+);
 
-    // This demo does not transmit or store registration form details.
-    // Connect a separately authorized registration service before collecting them.
-    setStatus("Form validated locally. This demonstration has not submitted or stored your registration details.");
-  });
-
-  recordPageVisit();
 </script>
+
 </body>
 </html>
